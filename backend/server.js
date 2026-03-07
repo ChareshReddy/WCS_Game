@@ -1,5 +1,6 @@
 const express = require('express');
 const http = require('http');
+const path = require('path');
 const { Server } = require('socket.io');
 const cors = require('cors');
 const gameManager = require('./gameManager');
@@ -7,6 +8,9 @@ const { scenarios, wildcards } = require('./data/scenarios');
 
 const app = express();
 app.use(cors());
+
+// Serve static files from the React frontend app
+app.use(express.static(path.join(__dirname, '../frontend/dist')));
 
 const server = http.createServer(app);
 const io = new Server(server, {
@@ -148,6 +152,11 @@ io.on('connection', (socket) => {
             }
         }
     });
+});
+
+// Anything that doesn't match the API, send back index.html
+app.get('*', (req, res) => {
+    res.sendFile(path.join(__dirname, '../frontend/dist/index.html'));
 });
 
 const PORT = process.env.PORT || 3001;

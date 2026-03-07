@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Survivalist</title>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <div class="container">
+      <header class="app-header">
+        <h1 class="title">The Survivalist</h1>
+        <p>A Bizarre Game of Survival</p>
+      </header>
+
+      <div id="error-msg" class="error-message"></div>
+
+      <!-- Landing Screen -->
+      <section id="screen-landing" class="screen active">
+        <div class="panel">
+          <input type="text" id="player-name" placeholder="Enter your alias" maxlength="15" autocomplete="off" />
+          <button id="btn-create-room">Create Room (Host)</button>
+          
+          <div style="margin: 2rem 0; text-align: center; color: var(--text-muted);">OR</div>
+          
+          <input type="text" id="room-code-input" placeholder="Enter 4-digit Code" maxlength="4" autocomplete="off" style="text-align: center; letter-spacing: 5px; font-weight: bold;" />
+          <button id="btn-join-room" class="btn-secondary">Join Room</button>
+        </div>
+      </section>
+
+      <!-- Lobby Screen -->
+      <section id="screen-lobby" class="screen">
+        <div class="panel">
+          <h2 class="stencil" style="text-align: center;">Room Code:</h2>
+          <div id="lobby-code" class="room-code-display">----</div>
+          
+          <h3 style="margin-top: 2rem;">Survivors:</h3>
+          <ul id="lobby-players" class="player-list">
+            <!-- Player cards go here -->
+          </ul>
+          
+          <div id="host-controls" class="hidden" style="margin-top: 2rem;">
+            <input type="text" id="custom-scenario" placeholder="Optional: Enter a custom bizarre scenario" autocomplete="off" />
+            <button id="btn-start-game">Start Round</button>
+          </div>
+          <div id="waiting-msg" style="text-align: center; margin-top: 2rem; color: var(--text-muted);" class="hidden">
+            Waiting for Host to start the game...
+          </div>
+        </div>
+      </section>
+
+      <!-- Submission Screen -->
+      <section id="screen-submission" class="screen">
+        <div class="panel">
+          <div id="submit-timer" class="timer stencil">60</div>
+          
+          <div class="scenario-box">
+            <h3 class="stencil" style="color: var(--accent-orange); margin-bottom: 1rem;">Scenario:</h3>
+            <span id="current-scenario">Loading scenario...</span>
+          </div>
+
+          <h3 style="margin-bottom: 1rem;">Pack Your Kit (3 Items):</h3>
+          <input type="text" id="item-1" placeholder="Item 1" maxlength="30" autocomplete="off" />
+          <input type="text" id="item-2" placeholder="Item 2" maxlength="30" autocomplete="off" />
+          <input type="text" id="item-3" placeholder="Item 3" maxlength="30" autocomplete="off" />
+          
+          <button id="btn-wildcard" class="btn-secondary" style="margin-bottom: 1rem;">Use Wildcard (Lock Item 1)</button>
+          <button id="btn-submit-kit">Submit Survival Kit</button>
+          
+          <div id="submitted-msg" class="hidden" style="text-align: center; margin-top: 1rem; color: #4ade80;">
+            Kit submitted! Waiting for others...
+          </div>
+        </div>
+      </section>
+
+      <!-- Voting Screen -->
+      <section id="screen-voting" class="screen">
+        <div class="panel">
+          <div id="vote-timer" class="timer stencil">60</div>
+          
+          <div class="scenario-box">
+            <span id="vote-scenario" style="font-size: 1.2rem;">Loading scenario...</span>
+          </div>
+          
+          <h2 class="stencil" style="text-align: center; color: var(--accent-orange);">Vote for the Best Kit</h2>
+          <p style="text-align: center; margin-bottom: 1rem; color: var(--text-muted);">You cannot vote for your own</p>
+
+          <div id="kits-container" class="kits-grid">
+            <!-- Kit cards go here -->
+          </div>
+          
+          <div id="voted-msg" class="hidden" style="text-align: center; margin-top: 1rem; color: #4ade80;">
+            Vote submitted! Waiting for others...
+          </div>
+        </div>
+      </section>
+
+      <!-- Reveal & Leaderboard Screen -->
+      <section id="screen-reveal" class="screen">
+        <div class="panel">
+          <h2 class="stencil" style="text-align: center; color: var(--accent-orange); margin-bottom: 2rem;">Round Results</h2>
+          
+          <div id="winner-display" style="text-align: center; margin-bottom: 2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 2rem;">
+            <h3 style="margin-bottom: 1rem;">Most Voted Kit:</h3>
+            <div id="winning-kit-items" class="kit-card" style="margin: 0 auto; max-width: 400px; display: inline-block; text-align: left;">
+              <!-- Winning items -->
+            </div>
+            <p id="winner-name" style="margin-top: 1rem; font-weight: bold; font-size: 1.2rem;"></p>
+          </div>
+          
+          <h3 class="stencil">Leaderboard</h3>
+          <div id="leaderboard" class="score-board">
+            <!-- Scores -->
+          </div>
+          
+          <div id="host-next-controls" class="hidden">
+            <button id="btn-next-round">Next Round</button>
+          </div>
+          <div id="waiting-next-msg" style="text-align: center; margin-top: 1rem; color: var(--text-muted);" class="hidden">
+            Waiting for Host to start next round...
+          </div>
+        </div>
+      </section>
+
+    </div>
+    
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

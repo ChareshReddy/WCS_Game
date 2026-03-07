@@ -2,7 +2,7 @@ import { io } from 'socket.io-client';
 
 // Configure server URL
 // When running locally, assume backend is on port 3001
-const socket = io(window.location.hostname === 'localhost' ? 'http://localhost:3001' : '/');
+const socket = io(window.location.hostname === 'localhost' ? 'http://localhost:3001' : window.location.origin);
 
 // DOM Elements
 const errorMsg = document.getElementById('error-msg');

@@ -1,58 +1,40 @@
 # WCS Game
 
-A modern multi-game web application inspired by popular puzzle and casual games. The platform includes multiple interactive games, profile progression, levels, and engaging gameplay features in a single application.
+WCS Game is a multiplayer web-based gaming platform that combines classic and casual games into a single application. The project is built with a separate frontend and backend architecture using Vite, Express, and Socket.IO for real-time communication.
+
+The application is designed to support interactive gameplay, multiplayer connectivity, and scalable game integration.
 
 ---
 
 # Features
 
-* Multiple mini-games in one platform
-* User profile and level progression system
-* Interactive and responsive UI
-* Real-time gameplay experience
-* Modern frontend architecture
-* Scalable project structure
-* Clean and reusable components
-* Mobile-friendly design
+* Multiple games in a single platform
+* Real-time multiplayer communication using Socket.IO
+* Separate frontend and backend architecture
+* Fast frontend development with Vite
+* Responsive user interface
+* Scalable project structure for adding more games
+* Lightweight backend with Express.js
+* Cross-device browser support
 
 ---
 
-# Games Included
-
-* Pinpoint
-* Tango
-* Queens
-* Cross Climb
-* Zip
-* Patches
-* Ludo
-* Snake and Ladder
-* Additional upcoming games
-
----
-
-# Tech Stack
+# Current Tech Stack
 
 ## Frontend
 
-* React.js
 * Vite
+* JavaScript
 * HTML5
 * CSS3
-* JavaScript
+* Socket.IO Client
 
 ## Backend
 
 * Node.js
 * Express.js
-
-## Database
-
-* MongoDB
-
-## Realtime Features
-
-* Socket.io
+* Socket.IO
+* CORS
 
 ---
 
@@ -61,17 +43,17 @@ A modern multi-game web application inspired by popular puzzle and casual games.
 ```bash
 WCS_Game/
 │
-├── client/                 # Frontend application
-├── server/                 # Backend application
-├── public/                 # Static assets
-├── src/
-│   ├── components/         # Reusable components
-│   ├── pages/              # Application pages
-│   ├── games/              # Game modules
-│   ├── services/           # API services
-│   └── utils/              # Helper functions
+├── frontend/                  # Frontend Vite application
+│   ├── public/
+│   ├── src/
+│   ├── package.json
+│   └── vite.config.js
 │
-├── package.json
+├── backend/                   # Backend Express + Socket.IO server
+│   ├── package.json
+│   └── index.js
+│
+├── package.json               # Root package manager scripts
 └── README.md
 ```
 
@@ -91,7 +73,11 @@ git clone https://github.com/ChareshReddy/WCS_Game.git
 cd WCS_Game
 ```
 
-## Install Dependencies
+---
+
+# Install Dependencies
+
+The root project automatically installs both frontend and backend dependencies.
 
 ```bash
 npm install
@@ -101,59 +87,73 @@ npm install
 
 # Running the Project
 
-## Start Development Server
+## Start Frontend
 
 ```bash
+cd frontend
 npm run dev
 ```
 
-## Build for Production
+The frontend runs using Vite.
+
+---
+
+## Start Backend
+
+```bash
+cd backend
+node index.js
+```
+
+The backend server handles multiplayer communication and APIs.
+
+---
+
+# Root Scripts
+
+The root `package.json` contains helper scripts:
+
+```bash
+npm install
+```
+
+Installs dependencies for both frontend and backend.
 
 ```bash
 npm run build
 ```
 
-## Preview Production Build
+Builds the frontend project.
 
 ```bash
-npm run preview
+npm start
 ```
+
+Starts the backend server.
 
 ---
 
-# Future Enhancements
+# Real-Time Communication
 
-* Multiplayer matchmaking
-* Live chat system
+This project uses Socket.IO for:
+
+* Multiplayer game events
+* Real-time synchronization
+* Live communication between players
+* Interactive gameplay updates
+
+---
+
+# Future Improvements
+
+* User authentication
+* Game rooms and matchmaking
+* Player profiles
 * Leaderboards
-* Friend system
-* Achievements and rewards
-* Daily challenges
-* AI opponents
-* Mobile application support
-* Cloud save functionality
-
----
-
-# Screenshots
-
-Add your application screenshots here.
-
-```bash
-/assets/screenshots/
-```
-
----
-
-# Contributing
-
-Contributions are welcome.
-
-1. Fork the repository
-2. Create a new branch
-3. Commit your changes
-4. Push to the branch
-5. Create a Pull Request
+* Game history tracking
+* Chat system
+* Mobile optimization
+* Additional multiplayer games
 
 ---
 
@@ -174,8 +174,8 @@ This project is licensed under the MIT License.
 
 # Support
 
-If you like this project:
+If you found this project useful:
 
 * Star the repository
 * Share the project
-* Con
+* Contribute improvements
